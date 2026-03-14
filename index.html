@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essay Mastery: Body Paragraph Topic Sentences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; 
+            color: #f8fafc;
+        }
+
+        .instructional-text {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #fbbf24; /* Amber */
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .topic-card {
+            background-color: #0f172a;
+            border: 2px solid #1e293b;
+            border-radius: 3rem;
+            padding: 4rem;
+            margin-bottom: 12rem;
+            box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 1280px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .window-box {
+            background-color: #1e293b; 
+            border: 2px solid #334155;
+            border-radius: 2.5rem;
+            padding: 2.5rem;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s ease;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 1.75rem;
+            background-color: #0f172a;
+            border: 5px solid #334155;
+            border-radius: 1.75rem;
+            outline: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ffffff;
+        }
+
+        .input-box.wrong {
+            border-color: #ef4444 !important;
+            background-color: #450a0a !important;
+            color: #fca5a5 !important;
+        }
+
+        .input-box.correct {
+            border-color: #10b981 !important;
+            background-color: #064e3b !important;
+            color: #d1fae5 !important;
+        }
+
+        .input-box:read-only {
+            cursor: not-allowed;
+            opacity: 0.9;
+        }
+
+        .functions-window {
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        .functions-window.unlocked {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .option-card {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 3px solid #1e293b;
+            background-color: #0f172a;
+            color: #94a3b8;
+            margin-bottom: 1.25rem;
+        }
+
+        .option-card:hover {
+            border-color: #fbbf24;
+            background-color: #1e293b;
+        }
+
+        .option-card.selected {
+            border-color: #fbbf24;
+            background-color: #451a03;
+            color: #fbbf24;
+        }
+
+        .option-card.result-correct { background-color: #064e3b !important; border-color: #10b981 !important; color: #fff !important; }
+        .option-card.result-wrong { background-color: #7f1d1d !important; border-color: #ef4444 !important; color: #fff !important; }
+        .option-card.result-missed { border: 3px dashed #10b981 !important; background-color: #022c22 !important; }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 900;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-top: 1.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-amber {
+            background-color: #fbbf24;
+            color: #000;
+            font-weight: 900;
+            padding: 1.25rem;
+            border-radius: 1.25rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+        }
+
+        .saved-badge { display: inline-flex; padding: 0.5rem 1.25rem; background-color: #fbbf24; color: #000; border-radius: 9999px; font-size: 0.85rem; font-weight: 900; margin-bottom: 1rem; }
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        
+        .essay-prompt {
+            background: #1e293b;
+            padding: 2.5rem;
+            border-radius: 2.5rem;
+            border-left: 12px solid #fbbf24;
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1.6;
+            margin-bottom: 4rem;
+            color: #f8fafc;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="py-20 px-8 md:px-20">
+
+    <div class="max-w-[1800px] mx-auto">
+        <!-- Resource Attribution Header -->
+        <div class="flex justify-center mb-16">
+            <div class="bg-indigo-950/70 border-2 border-indigo-500/40 px-12 py-6 rounded-[2.5rem] flex items-center gap-8 shadow-3xl backdrop-blur-xl">
+                <div class="w-5 h-5 rounded-full bg-amber-400 animate-pulse"></div>
+                <span class="text-indigo-100 font-black text-2xl tracking-[0.2em] uppercase italic">
+                    Resource: Muhammad shahzad_utas_Ge3 _2025-2026 sem-2
+                </span>
+            </div>
+        </div>
+
+        <header class="text-center mb-32">
+            <h1 class="text-9xl font-black text-white mb-8 italic tracking-tighter uppercase leading-none">
+                Essay <span class="text-amber-400">Mastery</span> 2.0
+            </h1>
+            <p class="text-slate-400 text-3xl max-w-5xl mx-auto font-bold opacity-80 uppercase tracking-widest">Body Paragraph Sentence Structure Lab</p>
+        </header>
+
+        <div id="master-container" class="space-y-40">
+            <!-- Content Injected via Script -->
+        </div>
+    </div>
+
+    <script>
+        const essayTopics = [
+            {
+                id: "topic_1",
+                question: "Some people think that studying at university abroad is better for students, while others believe that staying in their home country is more beneficial. Discuss both views and give your opinion.",
+                ts1Validate: /(hand|firstly|first|believe|think|studying|abroad|foreign|international|better|advantages)/i,
+                ts2Validate: /(hand|however|alternatively|others|believe|home|country|local|beneficial|staying)/i,
+                ts1Options: [
+                    { text: "On the one hand, many people believe that studying at a university abroad has many advantages.", correct: true },
+                    { text: "Firstly, attending university in a foreign country is a great way to learn new skills.", correct: true },
+                    { text: "To start with, international study are very fantasty.", correct: false },
+                    { text: "On the one hand, there are several benefits to studying in an overseas university.", correct: true }
+                ],
+                ts2Options: [
+                    { text: "On the other hand, some people argue that studying in your home country is more beneficial.", correct: true },
+                    { text: "However, others think that staying at home to study is a better choice for students.", correct: true },
+                    { text: "On the another hand, home country is beast choice.", correct: false },
+                    { text: "Alternatively, many individuals believe that staying in their own country has many local advantages.", correct: true }
+                ]
+            },
+            {
+                id: "topic_2",
+                question: "Some people believe that using social media is a great way for students to learn, but others feel it is a waste of time and causes distractions. Discuss both views and give your opinion.",
+                ts1Validate: /(hand|firstly|first|believe|social|media|learning|useful|education|apps)/i,
+                ts2Validate: /(hand|however|others|waste|time|distraction|negative|problems)/i,
+                ts1Options: [
+                    { text: "On the one hand, using social media can be a very helpful tool for student learning.", correct: true },
+                    { text: "Firstly, social media platforms allow students to share ideas and study together.", correct: true },
+                    { text: "First, social media is help for social reason.", correct: false },
+                    { text: "To begin with, many people think that social networks are useful for education.", correct: true }
+                ],
+                ts2Options: [
+                    { text: "On the other hand, many people feel that social media is a waste of time.", correct: true },
+                    { text: "However, others argue that these apps cause many distractions for students.", correct: true },
+                    { text: "On the other hand, social media was more easy to waste time.", correct: false },
+                    { text: "In contrast, some individuals believe that social media has a negative impact on study habits.", correct: true }
+                ]
+            },
+            {
+                id: "topic_3",
+                question: "Some people prefer to eat fast food because it is quick, while others argue that traditional Omani food is much healthier and better for the body. Discuss both views and give your opinion.",
+                ts1Validate: /(hand|firstly|fast|food|quick|easy|busy|people|choose)/i,
+                ts2Validate: /(hand|however|others|traditional|omani|healthy|nutrition|health)/i,
+                ts1Options: [
+                    { text: "On the one hand, many people choose fast food because it is very quick and easy.", correct: true },
+                    { text: "To start with, junk food is a popular choice for people with busy lives.", correct: true },
+                    { text: "Firstly, fast food are more better than cooking.", correct: false },
+                    { text: "On the one hand, the speed and convenience of fast food are the main reasons people like it.", correct: true }
+                ],
+                ts2Options: [
+                    { text: "On the other hand, some people believe that traditional Omani food is much healthier.", correct: true },
+                    { text: "However, others argue that local dishes are better for our bodies and nutrition.", correct: true },
+                    { text: "On the other hand, Omani food is the beast for health.", correct: false },
+                    { text: "In contrast, traditional meals are often seen as more beneficial for long-term health.", correct: true }
+                ]
+            },
+            {
+                id: "topic_4",
+                question: "Some people believe that living in a big city is better for your career, but others argue that living in a small village is more peaceful. Discuss both views and give your opinion.",
+                ts1Validate: /(hand|firstly|city|career|jobs|work|opportunities|living)/i,
+                ts2Validate: /(hand|however|others|village|peaceful|rural|quiet|lifestyle)/i,
+                ts1Options: [
+                    { text: "On the one hand, living in a big city provides more career opportunities for workers.", correct: true },
+                    { text: "Firstly, urban areas are often better for finding high-paying jobs.", correct: true },
+                    { text: "First, big city is more easier for work.", correct: false },
+                    { text: "To begin with, many individuals prefer city life because it helps their professional growth.", correct: true }
+                ],
+                ts2Options: [
+                    { text: "On the other hand, some people feel that living in a small village is more peaceful.", correct: true },
+                    { text: "However, others prefer rural life because it is quieter and more relaxed.", correct: true },
+                    { text: "On the other hand, village life are more better for family.", correct: false },
+                    { text: "In contrast, many believe that the tranquility of the countryside is better for our well-being.", correct: true }
+                ]
+            },
+            {
+                id: "topic_5",
+                question: "Some people believe that robots will replace humans in most jobs in the future, while others argue that human skills like creativity are still necessary. Discuss both views and give your opinion.",
+                ts1Validate: /(hand|firstly|robots|technology|machines|future|efficient|work)/i,
+                ts2Validate: /(hand|however|humans|people|creativity|skills|necessary|feelings)/i,
+                ts1Options: [
+                    { text: "On the one hand, many believe that robots and AI will be much more efficient than humans at most tasks.", correct: true },
+                    { text: "Firstly, technology is allowing machines to perform dangerous or repetitive work perfectly.", correct: true },
+                    { text: "To begin with, robot will be the beast workers.", correct: false },
+                    { text: "On the one hand, there is a belief that automation will lead to a more productive future workforce.", correct: true }
+                ],
+                ts2Options: [
+                    { text: "On the other hand, some people argue that human creativity and emotions cannot be replaced.", correct: true },
+                    { text: "However, others think that humans are necessary for jobs that require empathy and social interaction.", correct: true },
+                    { text: "On the other hand, humans workers are more better than machines.", correct: false },
+                    { text: "In contrast, many individuals suggest that human skills are still essential for a balanced society.", correct: true }
+                ]
+            },
+            {
+                id: "topic_6",
+                question: "Some students prefer to study online because it is flexible, while others believe that physical classrooms are better for interaction. Discuss both views and give your opinion.",
+                ts1Validate: /(hand|firstly|online|internet|flexible|save|time|anywhere|convenient)/i,
+                ts2Validate: /(hand|however|classroom|physical|interaction|social|teacher|friends)/i,
+                ts1Options: [
+                    { text: "On the one hand, online education allows students to learn from anywhere at their own pace.", correct: true },
+                    { text: "Firstly, using the internet for study saves a lot of time and travel costs.", correct: true },
+                    { text: "First, studying online is more easier.", correct: false },
+                    { text: "To start with, digital platforms offer a flexible way for busy people to get a degree.", correct: true }
+                ],
+                ts2Options: [
+                    { text: "On the other hand, many people believe that physical classrooms are better for social skills.", correct: true },
+                    { text: "However, others argue that interaction with teachers and classmates is vital for learning.", correct: true },
+                    { text: "On the other hand, classroom study is the beast for students.", correct: false },
+                    { text: "In contrast, being in a traditional school environment helps students communicate and share ideas better.", correct: true }
+                ]
+            }
+        ];
+
+        let selections = {};
+
+        function checkInput(id, type) {
+            const input = document.getElementById(`input_${type}_${id}`);
+            const lab = document.getElementById(`lab_${type}_${id}`);
+            const savedText = document.getElementById(`saved_${type}_${id}`);
+            const topic = essayTopics.find(t => t.id === id);
+            const val = input.value.trim();
+            
+            const regex = type === 'ts1' ? topic.ts1Validate : topic.ts2Validate;
+            const isCorrect = regex.test(val) && val.length > 20;
+
+            input.classList.add(isCorrect ? 'correct' : 'wrong');
+            input.readOnly = true;
+            savedText.textContent = val || "[Empty submission]";
+            lab.classList.add('unlocked');
+        }
+
+        function toggleOpt(id, type, idx) {
+            const key = `${id}_${type}`;
+            if (!selections[key]) selections[key] = new Set();
+            
+            const card = document.getElementById(`opt_${type}_${id}_${idx}`);
+            if (selections[key].has(idx)) {
+                selections[key].delete(idx);
+                card.classList.remove('selected');
+            } else {
+                selections[key].add(idx);
+                card.classList.add('selected');
+            }
+        }
+
+        function verify(id, type) {
+            const key = `${id}_${type}`;
+            const topic = essayTopics.find(t => t.id === id);
+            const userSels = selections[key] || new Set();
+            const opts = type === 'ts1' ? topic.ts1Options : topic.ts2Options;
+            const statusMsg = document.getElementById(`res_${type}_${id}`);
+            
+            let missed = 0, wrong = 0;
+            opts.forEach((opt, idx) => {
+                const card = document.getElementById(`opt_${type}_${id}_${idx}`);
+                card.classList.remove('selected');
+                if (opt.correct) {
+                    if (userSels.has(idx)) card.classList.add('result-correct');
+                    else { card.classList.add('result-missed'); missed++; }
+                } else {
+                    if (userSels.has(idx)) { card.classList.add('result-wrong'); wrong++; }
+                }
+            });
+
+            statusMsg.innerHTML = `<span class="${missed + wrong === 0 ? 'text-emerald-400' : 'text-rose-400'} font-black text-2xl uppercase tracking-tighter">
+                ${missed + wrong === 0 ? '✓ PERFECT STRUCTURE' : `! REVIEW: ${missed} MISSED, ${wrong} ERRORS`}
+            </span>`;
+        }
+
+        function render() {
+            const container = document.getElementById('master-container');
+            container.innerHTML = essayTopics.map(topic => `
+                <div class="topic-card">
+                    <h2 class="text-4xl font-black text-amber-400 uppercase tracking-widest mb-6">ESSAY TOPIC</h2>
+                    <div class="essay-prompt">${topic.question}</div>
+
+                    <!-- BP1 TOPIC SENTENCE SECTION -->
+                    <div class="intro-grid">
+                        <div class="window-box">
+                            <p class="instructional-text">STAGE 1: TOPIC SENTENCE (BODY 1)</p>
+                            <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-4">START PARAGRAPH 1 (VIEW 1)</label>
+                            <textarea id="input_ts1_${topic.id}" rows="3" placeholder="Introduce the first point of view..." class="input-box custom-scrollbar mb-6"></textarea>
+                            <button onclick="checkInput('${topic.id}', 'ts1')" class="w-full btn-primary">LOCK & SHOW GRAMMAR LAB</button>
+                        </div>
+                        <div id="lab_ts1_${topic.id}" class="window-box functions-window">
+                            <h3 class="text-4xl font-black text-white italic mb-4 uppercase">Structure Lab</h3>
+                            <div class="p-8 bg-slate-950 border border-slate-800 rounded-[2rem] mb-10">
+                                <div class="saved-badge">LOCKED TS-1</div>
+                                <p id="saved_ts1_${topic.id}" class="text-xl font-bold text-white italic leading-relaxed"></p>
+                            </div>
+                            <div class="space-y-4 flex-grow overflow-y-auto pr-6 max-h-[300px] custom-scrollbar">
+                                ${topic.ts1Options.map((o, i) => `<div id="opt_ts1_${topic.id}_${i}" onclick="toggleOpt('${topic.id}','ts1',${i})" class="option-card p-6 rounded-2xl font-bold text-lg leading-snug">${o.text}</div>`).join('')}
+                            </div>
+                            <div class="mt-auto pt-8 border-t border-slate-800">
+                                <div id="res_ts1_${topic.id}" class="mb-6 h-10 text-center"></div>
+                                <button onclick="verify('${topic.id}', 'ts1')" class="w-full btn-amber uppercase">VERIFY FUNCTIONS</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BP2 TOPIC SENTENCE SECTION -->
+                    <div class="intro-grid">
+                        <div class="window-box">
+                            <p class="instructional-text">STAGE 2: TOPIC SENTENCE (BODY 2)</p>
+                            <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-4">START PARAGRAPH 2 (VIEW 2)</label>
+                            <textarea id="input_ts2_${topic.id}" rows="3" placeholder="Introduce the second point of view..." class="input-box custom-scrollbar mb-6"></textarea>
+                            <button onclick="checkInput('${topic.id}', 'ts2')" class="w-full btn-primary">LOCK & SHOW GRAMMAR LAB</button>
+                        </div>
+                        <div id="lab_ts2_${topic.id}" class="window-box functions-window">
+                            <h3 class="text-4xl font-black text-white italic mb-4 uppercase">Structure Lab</h3>
+                            <div class="p-8 bg-slate-950 border border-slate-800 rounded-[2rem] mb-10">
+                                <div class="saved-badge">LOCKED TS-2</div>
+                                <p id="saved_ts2_${topic.id}" class="text-xl font-bold text-white italic leading-relaxed"></p>
+                            </div>
+                            <div class="space-y-4 flex-grow overflow-y-auto pr-6 max-h-[300px] custom-scrollbar">
+                                ${topic.ts2Options.map((o, i) => `<div id="opt_ts2_${topic.id}_${i}" onclick="toggleOpt('${topic.id}','ts2',${i})" class="option-card p-6 rounded-2xl font-bold text-lg leading-snug">${o.text}</div>`).join('')}
+                            </div>
+                            <div class="mt-auto pt-8 border-t border-slate-800">
+                                <div id="res_ts2_${topic.id}" class="mb-6 h-10 text-center"></div>
+                                <button onclick="verify('${topic.id}', 'ts2')" class="w-full btn-amber uppercase">VERIFY FUNCTIONS</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.onload = render;
+    </script>
+</body>
+</html>
